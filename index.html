@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POP INGÁ | Colecionáveis para fãs de verdade</title>
+  <meta
+    name="description"
+    content="POP INGÁ é sua loja geek de Funkos e colecionáveis. Encontre lançamentos, exclusivos, Marvel, DC, animes, games, séries e muito mais."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-soft: #121826;
+      --card: #161d2d;
+      --card-2: #1b2336;
+      --line: rgba(255,255,255,.08);
+      --text: #f4f7ff;
+      --muted: #a8b2c8;
+      --primary: #ffd84d;
+      --primary-dark: #f2c200;
+      --accent: #5da8ff;
+      --danger: #ff4d5a;
+      --success: #30d158;
+      --shadow: 0 18px 40px rgba(0,0,0,.25);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --container: 1280px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(93,168,255,.08), transparent 22%),
+        radial-gradient(circle at top left, rgba(255,216,77,.07), transparent 20%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--container));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: #07090d;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .topbar-inner {
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    .topbar-list {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-list span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(11,14,20,.88);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-main {
+      min-height: 82px;
+      display: grid;
+      grid-template-columns: 220px 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: .3px;
+      white-space: nowrap;
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #111;
+      font-weight: 800;
+      box-shadow: var(--shadow);
+    }
+
+    .searchbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 12px 10px 18px;
+    }
+
+    .searchbar input {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .searchbar input::placeholder {
+      color: #8591aa;
+    }
+
+    .search-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #111;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      transition: .2s ease;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,.15);
+    }
+
+    .badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: var(--danger);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      border: 2px solid var(--bg);
+    }
+
+    .nav {
+      border-top: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: .2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .mobile-menu {
+      display: none;
+      border-top: 1px solid var(--line);
+      background: rgba(11,14,20,.96);
+    }
+
+    .mobile-menu.open {
+      display: block;
+    }
+
+    .mobile-menu nav {
+      display: grid;
+      gap: 4px;
+      padding: 16px 0 20px;
+    }
+
+    .mobile-menu a {
+      padding: 12px 14px;
+      border-radius: 12px;
+      color: var(--muted);
+      background: rgba(255,255,255,.02);
+      border: 1px solid transparent;
+      transition: .2s ease;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    .hero {
+      padding: 34px 0 18px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr .9fr;
+      gap: 18px;
+    }
+
+    .hero-main {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      background:
+        linear-gradient(115deg, rgba(7,10,16,.9), rgba(11,14,20,.62)),
+        url("assets/images/banner/banner-1.jpg") center/cover no-repeat;
+      min-height: 520px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 90% 18%, rgba(255,216,77,.2), transparent 20%),
+        radial-gradient(circle at 75% 84%, rgba(93,168,255,.18), transparent 18%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 620px;
+      padding: 58px 52px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--line);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 6vw, 62px);
+      line-height: 1.04;
+      margin-bottom: 14px;
+      letter-spacing: -.03em;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .btn {
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #111;
+      box-shadow: 0 12px 26px rgba(255,216,77,.22);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.02);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .hero-benefits {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: #dbe3f7;
+      font-size: 13px;
+    }
+
+    .hero-benefits span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 18px;
+    }
+
+    .mini-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      min-height: 251px;
+      background: linear-gradient(140deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      box-shadow: var(--shadow);
+    }
+
+    .mini-banner.bg-1 {
+      background:
+        linear-gradient(135deg, rgba(8,12,20,.92), rgba(10,16,24,.68)),
+        url("assets/images/banner/banner-2.jpg") center/cover no-repeat;
+    }
+
+    .mini-banner.bg-2 {
+      background:
+        linear-gradient(135deg, rgba(8,12,20,.92), rgba(10,16,24,.68)),
+        url("assets/images/banner/banner-3.jpg") center/cover no-repeat;
+    }
+
+    .mini-banner-content {
+      position: relative;
+      z-index: 1;
+      padding: 26px;
+      max-width: 280px;
+    }
+
+    .mini-banner small {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--primary);
+      margin-bottom: 8px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .mini-banner h3 {
+      font-size: 26px;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .mini-banner p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .section {
+      padding: 28px 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.1;
+      letter-spacing: -.02em;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 560px;
+      margin-top: 8px;
+    }
+
+    .section-link {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+    }
+
+    .category-card {
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      transition: .22s ease;
+    }
+
+    .category-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255,216,77,.3);
+    }
+
+    .category-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: rgba(255,216,77,.1);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      border: 1px solid rgba(255,216,77,.18);
+    }
+
+    .category-card h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .category-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .product-card {
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: .22s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(93,168,255,.28);
+    }
+
+    .product-media {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #0d1220;
+      overflow: hidden;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: .25s ease;
+    }
+
+    .product-card:hover .product-media img {
+      transform: scale(1.04);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(11,14,20,.86);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .wishlist-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(11,14,20,.8);
+      border: 1px solid var(--line);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+
+    .product-body {
+      padding: 18px;
+    }
+
+    .product-category {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin-bottom: 8px;
+    }
+
+    .product-title {
+      font-size: 17px;
+      line-height: 1.35;
+      margin-bottom: 10px;
+      min-height: 46px;
+    }
+
+    .rating {
+      color: var(--primary);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .price {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .old-price {
+      color: #7e8aa5;
+      font-size: 14px;
+      text-decoration: line-through;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-add,
+    .btn-view {
+      flex: 1;
+      min-height: 44px;
+      border-radius: 14px;
+      font-weight: 700;
+    }
+
+    .btn-add {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #111;
+    }
+
+    .btn-view {
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .promo-block {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 18px;
+    }
+
+    .promo-main,
+    .promo-side {
+      border-radius: 26px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .promo-main {
+      background:
+        linear-gradient(120deg, rgba(7,10,16,.86), rgba(12,20,35,.55)),
+        url("assets/images/cta/cta-banner.jpg") center/cover no-repeat;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+    }
+
+    .promo-content {
+      padding: 42px;
+      max-width: 560px;
+    }
+
+    .promo-content h2 {
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .promo-content p {
+      color: var(--muted);
+      margin-bottom: 22px;
+      max-width: 480px;
+    }
+
+    .promo-side {
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      padding: 22px;
+    }
+
+    .promo-side h3 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .promo-side p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .promo-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .promo-list li {
+      list-style: none;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--line);
+      color: #dce5fb;
+      font-size: 14px;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .benefit-card {
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .benefit-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: rgba(93,168,255,.1);
+      border: 1px solid rgba(93,168,255,.16);
+      color: var(--accent);
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+
+    .benefit-card h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .benefit-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 18px;
+    }
+
+    .testimonial-card,
+    .newsletter-card {
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .testimonial-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+    }
+
+    .quote-mark {
+      font-size: 48px;
+      line-height: 1;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    .testimonial-text {
+      font-size: 20px;
+      line-height: 1.55;
+      margin-bottom: 22px;
+      color: #edf3ff;
+    }
+
+    .author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .author-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255,255,255,.12);
+    }
+
+    .author strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .author span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .newsletter-card {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      min-height: 100%;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.04), rgba(255,255,255,.02)),
+        url("assets/images/misc/newsletter.png") center/cover no-repeat;
+    }
+
+    .newsletter-side {
+      background: linear-gradient(145deg, rgba(0,0,0,.18), rgba(0,0,0,.02));
+    }
+
+    .newsletter-content {
+      padding: 30px;
+      backdrop-filter: blur(6px);
+      background: rgba(11,14,20,.52);
+    }
+
+    .newsletter-content h3 {
+      font-size: 30px;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .newsletter-content p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .newsletter-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .newsletter-form input {
+      width: 100%;
+      min-height: 50px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      padding: 0 16px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .newsletter-form input::placeholder {
+      color: #8290ad;
+    }
+
+    .newsletter-form button {
+      min-height: 50px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #111;
+      font-weight: 800;
+    }
+
+    .footer {
+      margin-top: 34px;
+      border-top: 1px solid var(--line);
+      background: #080b11;
+    }
+
+    .footer-top {
+      padding: 40px 0 24px;
+      display: grid;
+      grid-template-columns: 1.3fr repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 14px;
+      max-width: 360px;
+    }
+
+    .footer-col h4 {
+      font-size: 16px;
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-links a,
+    .footer-links span {
+      color: var(--muted);
+      font-size: 14px;
+      transition: .2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    .footer-bottom {
+      min-height: 64px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: #8490aa;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+    }
+
+    @media (max-width: 1180px) {
+      .category-grid { grid-template-columns: repeat(3, 1fr); }
+      .product-grid { grid-template-columns: repeat(3, 1fr); }
+      .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr 1fr; }
+      .footer-brand { grid-column: span 3; }
+    }
+
+    @media (max-width: 960px) {
+      .header-main {
+        grid-template-columns: 1fr auto;
+        padding: 14px 0;
+      }
+
+      .searchbar {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .hero-grid,
+      .promo-block,
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .newsletter-card {
+        grid-template-columns: 1fr;
+      }
+
+      .newsletter-side {
+        min-height: 180px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar-inner,
+      .hero-actions,
+      .hero-benefits {
+        gap: 10px;
+      }
+
+      .hero-content,
+      .promo-content {
+        padding: 28px 22px;
+      }
+
+      .hero-main {
+        min-height: 450px;
+      }
+
+      .mini-banner {
+        min-height: 210px;
+      }
+
+      .category-grid,
+      .product-grid,
+      .benefits-grid,
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-brand { grid-column: auto; }
+
+      .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .header-actions {
+        gap: 8px;
+      }
+
+      .icon-btn,
+      .mobile-toggle {
+        width: 42px;
+        height: 42px;
+      }
+
+      .logo {
+        font-size: 20px;
+      }
+
+      .logo-badge {
+        width: 38px;
+        height: 38px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-list">
+        <span>🚚 Envio para todo o Brasil</span>
+        <span>🛡️ Produtos 100% originais</span>
+        <span>💳 Pix e parcelamento</span>
+      </div>
+      <div class="topbar-list">
+        <span>⭐ Lançamentos toda semana</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container">
+      <div class="header-main">
+        <a href="index.html" class="logo">
+          <span class="logo-badge">P</span>
+          <span>POP INGÁ</span>
+        </a>
+
+        <form class="searchbar" action="funkos.html" method="get">
+          <input
+            type="text"
+            name="busca"
+            placeholder="Busque por personagem, série, anime, game..."
+          />
+          <button class="search-btn" type="submit">🔎</button>
+        </form>
+
+        <div class="header-actions">
+          <a href="contato.html" class="icon-btn" aria-label="Contato">💬</a>
+          <a href="exclusivos.html" class="icon-btn" aria-label="Favoritos">
+            ❤️
+            <span class="badge">2</span>
+          </a>
+          <a href="funkos.html" class="icon-btn" aria-label="Carrinho">
+            🛒
+            <span class="badge">3</span>
+          </a>
+          <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu">☰</button>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <div class="nav-inner">
+          <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="funkos.html">Funkos</a>
+            <a href="marvel.html">Marvel</a>
+            <a href="dc.html">DC</a>
+            <a href="animes.html">Animes</a>
+            <a href="games.html">Games</a>
+            <a href="series.html">Séries</a>
+            <a href="exclusivos.html">Exclusivos</a>
+            <a href="ofertas.html">Ofertas</a>
+            <a href="contato.html">Contato</a>
+          </div>
+
+          <a href="ofertas.html" class="nav-cta">🔥 Ver ofertas da semana</a>
+        </div>
+      </nav>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="funkos.html">Funkos</a>
+          <a href="marvel.html">Marvel</a>
+          <a href="dc.html">DC</a>
+          <a href="animes.html">Animes</a>
+          <a href="games.html">Games</a>
+          <a href="series.html">Séries</a>
+          <a href="exclusivos.html">Exclusivos</a>
+          <a href="ofertas.html">Ofertas</a>
+          <a href="contato.html">Contato</a>
+          <a href="#categorias">Categorias em destaque</a>
+          <a href="#mais-vendidos">Mais vendidos</a>
+          <a href="#lancamentos">Lançamentos</a>
+          <a href="#beneficios">Benefícios</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-main">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+              <span class="eyebrow">Colecionáveis para fãs de verdade</span>
+              <h1>Funkos, raridades e peças que elevam sua coleção.</h1>
+              <p>
+                A POP INGÁ reúne lançamentos, exclusivos e colecionáveis em uma vitrine pensada
+                para navegação rápida, visual forte e conversão.
+              </p>
+
+              <div class="hero-actions">
+                <a href="funkos.html" class="btn btn-primary">Explorar coleção</a>
+                <a href="exclusivos.html" class="btn btn-secondary">Ver exclusivos</a>
+              </div>
+
+              <div class="hero-benefits">
+                <span>📦 Bem embalado</span>
+                <span>⚡ Alta rotatividade</span>
+                <span>🎁 Perfeito para presente</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-side">
+            <article class="mini-banner bg-1">
+              <div class="mini-banner-content">
+                <small>Exclusivos</small>
+                <h3>Peças raras e edições especiais</h3>
+                <p>Itens com alta procura para colecionadores exigentes.</p>
+                <a href="exclusivos.html" class="btn btn-secondary">Conferir</a>
+              </div>
+            </article>
+
+            <article class="mini-banner bg-2">
+              <div class="mini-banner-content">
+                <small>Lançamentos</small>
+                <h3>Novidades chegando toda semana</h3>
+                <p>Atualize sua coleção com os lançamentos mais desejados.</p>
+                <a href="funkos.html" class="btn btn-secondary">Ver agora</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="categorias">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Categorias em destaque</h2>
+            <p class="section-desc">
+              Organização simples e direta para o cliente encontrar rápido o que procura.
+            </p>
+          </div>
+          <a href="funkos.html" class="section-link">Ver todas as categorias</a>
+        </div>
+
+        <div class="category-grid">
+          <a href="marvel.html" class="category-card">
+            <div class="category-icon">🦸</div>
+            <div>
+              <h3>Marvel</h3>
+              <p>Vingadores, vilões, clássicos e lançamentos.</p>
+            </div>
+          </a>
+
+          <a href="dc.html" class="category-card">
+            <div class="category-icon">🦇</div>
+            <div>
+              <h3>DC Comics</h3>
+              <p>Batman, Coringa, Superman e universo DC.</p>
+            </div>
+          </a>
+
+          <a href="animes.html" class="category-card">
+            <div class="category-icon">🔥</div>
+            <div>
+              <h3>Animes</h3>
+              <p>Naruto, Dragon Ball, One Piece e mais.</p>
+            </div>
+          </a>
+
+          <a href="games.html" class="category-card">
+            <div class="category-icon">🎮</div>
+            <div>
+              <h3>Games</h3>
+              <p>Playstation, Xbox, Nintendo e franchises icônicas.</p>
+            </div>
+          </a>
+
+          <a href="series.html" class="category-card">
+            <div class="category-icon">📺</div>
+            <div>
+              <h3>Séries</h3>
+              <p>Personagens marcantes das séries mais queridas.</p>
+            </div>
+          </a>
+
+          <a href="exclusivos.html" class="category-card">
+            <div class="category-icon">✨</div>
+            <div>
+              <h3>Exclusivos</h3>
+              <p>Edições raras, especiais e peças diferenciadas.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mais-vendidos">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🔥 Mais vendidos</h2>
+            <p class="section-desc">
+              Os colecionáveis que mais chamam atenção e convertem melhor.
+            </p>
+          </div>
+          <a href="funkos.html" class="section-link">Ver vitrine completa</a>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-media">
+              <span class="product-tag">Mais vendido</span>
+              <button class="wishlist-btn">♡</button>
+              <img src="assets/images/products/product-1.jpg" alt="Funko Batman edição especial" />
+            </div>
+            <div class="product-body">
+              <div class="product-category">DC Comics</div>
+              <h3 class="product-title">Funko Batman — Edição Especial</h3>
+              <div class="rating">★★★★★</div>
+              <div class="price-row">
+                <span class="price">R$ 179,90</span>
+                <span class="old-price">R$ 219,90</span>
+              </div>
+              <div class="product-actions">
+                <a href="dc.html" class="btn-view btn">Detalhes</a>
+                <a href="funkos.html" class="btn-add btn">Comprar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <span class="product-tag">Lançamento</span>
+              <button class="wishlist-btn">♡</button>
+              <img src="assets/images/products/product-2.jpg" alt="Funko Homem de Ferro colecionável" />
+            </div>
+            <div class="product-body">
+              <div class="product-category">Marvel</div>
+              <h3 class="product-title">Funko Homem de Ferro — Armadura Clássica</h3>
+              <div class="rating">★★★★★</div>
+              <div class="price-row">
+                <span class="price">R$ 189,90</span>
+                <span class="old-price">R$ 229,90</span>
+              </div>
+              <div class="product-actions">
+                <a href="marvel.html" class="btn-view btn">Detalhes</a>
+                <a href="funkos.html" class="btn-add btn">Comprar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <span class="product-tag">Coleção</span>
+              <button class="wishlist-btn">♡</button>
+              <img src="assets/images/products/product-3.jpg" alt="Funko Naruto colecionável" />
+            </div>
+            <div class="product-body">
+              <div class="product-category">Animes</div>
+              <h3 class="product-title">Funko Naruto — Visual Clássico</h3>
+              <div class="rating">★★★★★</div>
+              <div class="price-row">
+                <span class="price">R$ 159,90</span>
+                <span class="old-price">R$ 199,90</span>
+              </div>
+              <div class="product-actions">
+                <a href="animes.html" class="btn-view btn">Detalhes</a>
+                <a href="funkos.html" class="btn-add btn">Comprar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <span class="product-tag">Exclusivo</span>
+              <button class="wishlist-btn">♡</button>
+              <img src="assets/images/products/product-4.jpg" alt="Funko colecionável exclusivo" />
+            </div>
+            <div class="product-body">
+              <div class="product-category">Exclusivos</div>
+              <h3 class="product-title">Funko Exclusivo — Edição Limitada</h3>
+              <div class="rating">★★★★★</div>
+              <div class="price-row">
+                <span class="price">R$ 249,90</span>
+                <span class="old-price">R$ 299,90</span>
+              </div>
+              <div class="product-actions">
+                <a href="exclusivos.html" class="btn-view btn">Detalhes</a>
+                <a href="funkos.html" class="btn-add btn">Comprar</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="promo-block">
+          <div class="promo-main">
+            <div class="promo-content">
+              <span class="eyebrow">Coleções especiais</span>
+              <h2>Monte uma coleção com peças que realmente se destacam.</h2>
+              <p>
+                Destaque ideal para exclusividades, campanhas sazonais, pré-vendas
+                ou coleções temáticas da POP INGÁ.
+              </p>
+              <a href="exclusivos.html" class="btn btn-primary">Quero ver os exclusivos</a>
+            </div>
+          </div>
+
+          <aside class="promo-side">
+            <h3>O que essa home já resolve</h3>
+            <p>
+              Ela traz a lógica do e-commerce de referência, mas com visual mais limpo e menu funcional.
+            </p>
+
+            <ul class="promo-list">
+              <li><span>✅</span><span>Busca forte no topo</span></li>
+              <li><span>✅</span><span>Categorias mais visíveis</span></li>
+              <li><span>✅</span><span>Mais espaço para produto vender</span></li>
+              <li><span>✅</span><span>Visual dark geek premium</span></li>
+              <li><span>✅</span><span>Pronta para vitrine + venda</span></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="lancamentos">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🆕 Lançamentos da semana</h2>
+            <p class="section-desc">
+              Área perfeita para renovar a home com frequência e manter sensação de loja ativa.
+            </p>
+          </div>
+          <a href="funkos.html" class="section-link">Ver lançamentos</a>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-media">
+              <span class="product-tag">Novo</span>
+              <button class="wishlist-btn">♡</button>
+              <img src="assets/images/products/product-5.jpg" alt="Funko lançamento Marvel" />
+            </div>
+            <div class="product-body">
+              <div class="product-category">Marvel</div>
+              <h3 class="product-title">Funko Capitão América — Nova Edição</h3>
+              <div class="rating">★★★★★</div>
+              <div class="price-row">
+                <span class="price">R$ 199,90</span>
+                <span class="old-price">R$ 239,90</span>
+              </div>
+              <div class="product-actions">
+                <a href="marvel.html" class="btn-view btn">Detalhes</a>
+                <a href="funkos.html" class="btn-add btn">Comprar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <span class="product-tag">Novo</span>
+              <button class="wishlist-btn">♡</button>
+              <img src="assets/images/products/product-6.jpg" alt="Funko anime lançamento" />
+            </div>
+            <div class="product-body">
+              <div class="product-category">Animes</div>
+              <h3 class="product-title">Funko Anime — Personagem Lendário</h3>
+              <div class="rating">★★★★★</div>
+              <div class="price-row">
+                <span class="price">R$ 169,90</span>
+                <span class="old-price">R$ 209,90</span>
+              </div>
+              <div class="product-actions">
+                <a href="animes.html" class="btn-view btn">Detalhes</a>
+                <a href="funkos.html" class="btn-add btn">Comprar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <span class="product-tag">Novo</span>
+              <button class="wishlist-btn">♡</button>
+              <img src="assets/images/products/product-7.jpg" alt="Funko séries lançamento" />
+            </div>
+            <div class="product-body">
+              <div class="product-category">Séries</div>
+              <h3 class="product-title">Funko Série — Personagem Colecionável</h3>
+              <div class="rating">★★★★★</div>
+              <div class="price-row">
+                <span class="price">R$ 174,90</span>
+                <span class="old-price">R$ 214,90</span>
+              </div>
+              <div class="product-actions">
+                <a href="series.html" class="btn-view btn">Detalhes</a>
+                <a href="funkos.html" class="btn-add btn">Comprar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <span class="product-tag">Novo</span>
+              <button class="wishlist-btn">♡</button>
+              <img src="assets/images/products/product-8.jpg" alt="Funko games lançamento" />
+            </div>
+            <div class="product-body">
+              <div class="product-category">Games</div>
+              <h3 class="product-title">Funko Game — Edição para Coleção</h3>
+              <div class="rating">★★★★★</div>
+              <div class="price-row">
+                <span class="price">R$ 179,90</span>
+                <span class="old-price">R$ 219,90</span>
+              </div>
+              <div class="product-actions">
+                <a href="games.html" class="btn-view btn">Detalhes</a>
+                <a href="funkos.html" class="btn-add btn">Comprar</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="beneficios">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Por que comprar na POP INGÁ</h2>
+            <p class="section-desc">
+              Bloco de confiança indispensável para melhorar percepção e conversão da loja.
+            </p>
+          </div>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <div class="benefit-icon">🚚</div>
+            <h3>Envio rápido</h3>
+            <p>Despacho ágil e comunicação clara durante todo o pedido.</p>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-icon">🛡️</div>
+            <h3>Produtos originais</h3>
+            <p>Mais segurança para quem compra e mais confiança para colecionar.</p>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-icon">💳</div>
+            <h3>Pagamento facilitado</h3>
+            <p>Pix, cartão e parcelamento para deixar a compra mais simples.</p>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-icon">💬</div>
+            <h3>Atendimento de verdade</h3>
+            <p>Suporte próximo para dúvidas sobre coleção, envio e compra.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="content-grid">
+          <article class="testimonial-card">
+            <div>
+              <div class="quote-mark">“</div>
+              <p class="testimonial-text">
+                Chegou muito bem embalado, rápido e com qualidade impecável.
+                A navegação da loja ficou fácil e os produtos chamam atenção de verdade.
+              </p>
+            </div>
+
+            <div class="author">
+              <img src="assets/images/testimonial/testimonial-1.jpg" alt="Cliente satisfeito" class="author-avatar" />
+              <div>
+                <strong>Carlos M.</strong>
+                <span>Colecionador</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="newsletter-card">
+            <div class="newsletter-side"></div>
+            <div class="newsletter-content">
+              <span class="eyebrow">Lista VIP POP INGÁ</span>
+              <h3>Receba lançamentos, ofertas e exclusivos em primeira mão.</h3>
+              <p>
+                Ideal para captar lead, gerar recorrência e criar audiência própria para o e-commerce.
+              </p>
+
+              <form class="newsletter-form">
+                <input type="text" placeholder="Seu nome" />
+                <input type="email" placeholder="Seu melhor e-mail" />
+                <button type="submit">Entrar na lista VIP</button>
+              </form>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-badge">P</span>
+          <span>POP INGÁ</span>
+        </a>
+        <p>
+          Loja geek com foco em Funko Pop! e colecionáveis. Estrutura pensada para vitrine + venda,
+          com visual premium, navegação clara e espaço para crescer.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Categorias</h4>
+        <div class="footer-links">
+          <a href="funkos.html">Funkos</a>
+          <a href="marvel.html">Marvel</a>
+          <a href="dc.html">DC</a>
+          <a href="animes.html">Animes</a>
+          <a href="games.html">Games</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Institucional</h4>
+        <div class="footer-links">
+          <a href="contato.html">Quem somos</a>
+          <a href="contato.html">Política de troca</a>
+          <a href="contato.html">Privacidade</a>
+          <a href="contato.html">Termos de uso</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Atendimento</h4>
+        <div class="footer-links">
+          <a href="contato.html">Central de ajuda</a>
+          <a href="contato.html">Fale conosco</a>
+          <a href="contato.html">WhatsApp</a>
+          <a href="contato.html">Rastrear pedido</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <div class="footer-links">
+          <span>📍 Maringá - PR</span>
+          <span>📞 (44) 99999-9999</span>
+          <span>✉️ contato@popinga.com.br</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 POP INGÁ. Todos os direitos reservados.</span>
+      <div class="chips">
+        <span class="chip">Pix</span>
+        <span class="chip">Cartão</span>
+        <span class="chip">Parcelamento</span>
+        <span class="chip">Envio nacional</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const mobileToggle = document.getElementById("mobileToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    mobileToggle.addEventListener("click", () => {
+      mobileMenu.classList.toggle("open");
+      mobileToggle.textContent = mobileMenu.classList.contains("open") ? "✕" : "☰";
+    });
+  </script>
+</body>
+</html>
